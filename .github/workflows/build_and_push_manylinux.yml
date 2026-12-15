@@ -20,6 +20,30 @@ on:
         default: '9.0.0-910b-manylinux_2_28-py3.11'
         type: choice
         options:
+          - 9.3.0-beta.2-950-manylinux_2_34-py3.10
+          - 9.3.0-beta.2-950-manylinux_2_34-py3.11
+          - 9.3.0-beta.2-950-manylinux_2_34-py3.12
+          - 9.3.0-beta.2-910b-manylinux_2_34-py3.10
+          - 9.3.0-beta.2-910b-manylinux_2_34-py3.11
+          - 9.3.0-beta.2-910b-manylinux_2_34-py3.12
+          - 9.3.0-beta.2-310p-manylinux_2_34-py3.10
+          - 9.3.0-beta.2-310p-manylinux_2_34-py3.11
+          - 9.3.0-beta.2-310p-manylinux_2_34-py3.12
+          - 9.3.0-beta.2-a3-manylinux_2_34-py3.10
+          - 9.3.0-beta.2-a3-manylinux_2_34-py3.11
+          - 9.3.0-beta.2-a3-manylinux_2_34-py3.12
+          - 9.2.3-950-manylinux_2_34-py3.10
+          - 9.2.3-950-manylinux_2_34-py3.11
+          - 9.2.3-950-manylinux_2_34-py3.12
+          - 9.2.3-910b-manylinux_2_34-py3.10
+          - 9.2.3-910b-manylinux_2_34-py3.11
+          - 9.2.3-910b-manylinux_2_34-py3.12
+          - 9.2.3-310p-manylinux_2_34-py3.10
+          - 9.2.3-310p-manylinux_2_34-py3.11
+          - 9.2.3-310p-manylinux_2_34-py3.12
+          - 9.2.3-a3-manylinux_2_34-py3.10
+          - 9.2.3-a3-manylinux_2_34-py3.11
+          - 9.2.3-a3-manylinux_2_34-py3.12
           - 9.2.2-950-manylinux_2_34-py3.10
           - 9.2.2-950-manylinux_2_34-py3.11
           - 9.2.2-950-manylinux_2_34-py3.12
@@ -446,6 +470,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y skopeo
+
+      - name: Login to Huawei Cloud SWR
+        env:
+          HW_USERNAME: ${{ secrets.HW_USERNAME }}
+          HW_TOKEN: ${{ secrets.HW_TOKEN }}
+        run: |
+          echo "${HW_TOKEN}" | skopeo login \
+            --username "${HW_USERNAME}" \
+            --password-stdin \
+            swr.cn-southwest-2.myhuaweicloud.com
 
       - name: Login to Quay
         env:
